@@ -196,3 +196,9 @@ Envoy Gateway / Gateway API: Rolling, Blue/Green с откатом, Canary, A/B 
 Две версии приложения, по две реплики, автоматические проверки с логами и запись
 терминального скринкаста: [delivery/README.md](delivery/README.md).
 [Отчёт](delivery/Отчёт.md) и [сценарий записи](delivery/СКРИНКАСТ.md).
+
+## Gateway API: распределение 90/10
+
+Отдельное задание с полными YAML Deployment/ClusterIP Service/Gateway/HTTPRoute,
+проверкой 200 запросами и выводом по фактическим долям:
+[traffic-split/README.md](traffic-split/README.md), [отчёт](traffic-split/Отчёт.md).

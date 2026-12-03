@@ -1,0 +1,51 @@
+partitioned roll out complete: 1 new pods have been updated...
+Pulled: docker.io/envoyproxy/gateway-helm:v1.10.0
+Digest: sha256:dcb82a14c04b426615a71d97222c7edf9f5ff58b800d241e71ac5784ae6dc7b7
+Release "timepilot-eg" has been upgraded. Happy Helming!
+NAME: timepilot-eg
+LAST DEPLOYED: Thu Dec  3 03:31:17 2026
+NAMESPACE: envoy-gateway-system
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+TEST SUITE: None
+NOTES:
+**************************************************************************
+*** PLEASE BE PATIENT: Envoy Gateway may take a few minutes to install ***
+**************************************************************************
+
+Envoy Gateway is an open source project for managing Envoy Proxy as a standalone or Kubernetes-based application gateway.
+
+Thank you for installing Envoy Gateway! 🎉
+
+Your release is named: timepilot-eg. 🎉
+
+Your release is in namespace: envoy-gateway-system. 🎉
+
+To learn more about the release, try:
+
+  $ helm status timepilot-eg -n envoy-gateway-system
+  $ helm get all timepilot-eg -n envoy-gateway-system
+
+To have a quickstart of Envoy Gateway, please refer to https://gateway.envoyproxy.io/latest/tasks/quickstart.
+
+To get more details, please visit https://gateway.envoyproxy.io and https://github.com/envoyproxy/gateway.
+service/timepilot-release-blue configured
+deployment.apps/timepilot-release-blue unchanged
+service/timepilot-release-green configured
+deployment.apps/timepilot-release-green unchanged
+deployment "timepilot-release-blue" successfully rolled out
+deployment "timepilot-release-green" successfully rolled out
+envoyproxy.gateway.envoyproxy.io/timepilot-proxy unchanged
+gatewayclass.gateway.networking.k8s.io/timepilot-eg unchanged
+gateway.gateway.networking.k8s.io/timepilot-gateway unchanged
+httproute.gateway.networking.k8s.io/timepilot-delivery configured
+gateway.gateway.networking.k8s.io/timepilot-gateway condition met
+HTTPRoute generation=16: Accepted=True, ResolvedRefs=True
+NAME                                      READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/timepilot-release-blue    2/2     2            2           23m
+deployment.apps/timepilot-release-green   2/2     2            2           23m
+
+NAME                              TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/timepilot-release-blue    ClusterIP   10.108.172.172   <none>        8080/TCP   23m
+service/timepilot-release-green   ClusterIP   10.111.239.199   <none>        8080/TCP   23m
