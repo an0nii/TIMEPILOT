@@ -1,0 +1,1200 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "2"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"delivery.timepilot/track":"blue"},"name":"timepilot-release-blue","namespace":"timepilot"},"spec":{"minReadySeconds":10,"replicas":2,"revisionHistoryLimit":3,"selector":{"matchLabels":{"app":"timepilot-release","delivery.timepilot/track":"blue"}},"strategy":{"rollingUpdate":{"maxSurge":1,"maxUnavailable":0},"type":"RollingUpdate"},"template":{"metadata":{"annotations":{"prometheus.io/path":"/metrics","prometheus.io/port":"9090","prometheus.io/scrape":"true"},"labels":{"app":"timepilot-release","app.kubernetes.io/component":"web","app.kubernetes.io/name":"timepilot","app.kubernetes.io/part-of":"delivery-lab","delivery.timepilot/track":"blue"}},"spec":{"containers":[{"args":["server"],"env":[{"name":"DATABASE_URL","valueFrom":{"secretKeyRef":{"key":"DATABASE_URL","name":"timepilot-secrets"}}}],"envFrom":[{"configMapRef":{"name":"timepilot-config"}}],"image":"timepilot:release-v1","imagePullPolicy":"Never","lifecycle":{"preStop":{"sleep":{"seconds":3}}},"livenessProbe":{"failureThreshold":3,"httpGet":{"path":"/healthz","port":"http"},"periodSeconds":10,"timeoutSeconds":2},"name":"timepilot","ports":[{"containerPort":8080,"name":"http"},{"containerPort":9090,"name":"metrics"}],"readinessProbe":{"failureThreshold":1,"httpGet":{"path":"/readyz","port":"http"},"periodSeconds":2,"timeoutSeconds":2},"resources":{"limits":{"cpu":"250m","memory":"128Mi"},"requests":{"cpu":"25m","memory":"32Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true,"runAsNonRoot":true,"runAsUser":65532},"startupProbe":{"failureThreshold":30,"httpGet":{"path":"/readyz","port":"http"},"periodSeconds":2}}],"terminationGracePeriodSeconds":20}}}}
+    creationTimestamp: "2026-12-03T00:07:55Z"
+    generation: 2
+    labels:
+      delivery.timepilot/track: blue
+    name: timepilot-release-blue
+    namespace: timepilot
+    resourceVersion: "62429"
+    uid: 0fa4e614-3742-4e64-b357-81b4fc6db3c1
+  spec:
+    minReadySeconds: 10
+    progressDeadlineSeconds: 600
+    replicas: 2
+    revisionHistoryLimit: 3
+    selector:
+      matchLabels:
+        app: timepilot-release
+        delivery.timepilot/track: blue
+    strategy:
+      rollingUpdate:
+        maxSurge: 1
+        maxUnavailable: 0
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2026-12-03T03:21:02+03:00"
+          prometheus.io/path: /metrics
+          prometheus.io/port: "9090"
+          prometheus.io/scrape: "true"
+        labels:
+          app: timepilot-release
+          app.kubernetes.io/component: web
+          app.kubernetes.io/name: timepilot
+          app.kubernetes.io/part-of: delivery-lab
+          delivery.timepilot/track: blue
+      spec:
+        containers:
+        - args:
+          - server
+          env:
+          - name: DATABASE_URL
+            valueFrom:
+              secretKeyRef:
+                key: DATABASE_URL
+                name: timepilot-secrets
+          envFrom:
+          - configMapRef:
+              name: timepilot-config
+          image: timepilot:release-v1
+          imagePullPolicy: Never
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 3
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: http
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 2
+          name: timepilot
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          - containerPort: 9090
+            name: metrics
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 1
+            httpGet:
+              path: /readyz
+              port: http
+              scheme: HTTP
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 2
+          resources:
+            limits:
+              cpu: 250m
+              memory: 128Mi
+            requests:
+              cpu: 25m
+              memory: 32Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 65532
+          startupProbe:
+            failureThreshold: 30
+            httpGet:
+              path: /readyz
+              port: http
+              scheme: HTTP
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 1
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 20
+  status:
+    availableReplicas: 2
+    conditions:
+    - lastTransitionTime: "2026-12-03T00:19:05Z"
+      lastUpdateTime: "2026-12-03T00:19:05Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-03T00:07:55Z"
+      lastUpdateTime: "2026-12-03T00:21:30Z"
+      message: ReplicaSet "timepilot-release-blue-6cfff6d8b8" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 2
+    readyReplicas: 2
+    replicas: 2
+    terminatingReplicas: 0
+    updatedReplicas: 2
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "2"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"delivery.timepilot/track":"green"},"name":"timepilot-release-green","namespace":"timepilot"},"spec":{"minReadySeconds":10,"replicas":2,"revisionHistoryLimit":3,"selector":{"matchLabels":{"app":"timepilot-release","delivery.timepilot/track":"green"}},"strategy":{"rollingUpdate":{"maxSurge":1,"maxUnavailable":0},"type":"RollingUpdate"},"template":{"metadata":{"annotations":{"prometheus.io/path":"/metrics","prometheus.io/port":"9090","prometheus.io/scrape":"true"},"labels":{"app":"timepilot-release","app.kubernetes.io/component":"web","app.kubernetes.io/name":"timepilot","app.kubernetes.io/part-of":"delivery-lab","delivery.timepilot/track":"green"}},"spec":{"containers":[{"args":["server"],"env":[{"name":"DATABASE_URL","valueFrom":{"secretKeyRef":{"key":"DATABASE_URL","name":"timepilot-secrets"}}}],"envFrom":[{"configMapRef":{"name":"timepilot-config"}}],"image":"timepilot:release-v2","imagePullPolicy":"Never","lifecycle":{"preStop":{"sleep":{"seconds":3}}},"livenessProbe":{"failureThreshold":3,"httpGet":{"path":"/healthz","port":"http"},"periodSeconds":10,"timeoutSeconds":2},"name":"timepilot","ports":[{"containerPort":8080,"name":"http"},{"containerPort":9090,"name":"metrics"}],"readinessProbe":{"failureThreshold":1,"httpGet":{"path":"/readyz","port":"http"},"periodSeconds":2,"timeoutSeconds":2},"resources":{"limits":{"cpu":"250m","memory":"128Mi"},"requests":{"cpu":"25m","memory":"32Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true,"runAsNonRoot":true,"runAsUser":65532},"startupProbe":{"failureThreshold":30,"httpGet":{"path":"/readyz","port":"http"},"periodSeconds":2}}],"terminationGracePeriodSeconds":20}}}}
+    creationTimestamp: "2026-12-03T00:08:08Z"
+    generation: 2
+    labels:
+      delivery.timepilot/track: green
+    name: timepilot-release-green
+    namespace: timepilot
+    resourceVersion: "62433"
+    uid: b08562b9-261b-4ff5-8bd2-a89f0e147be9
+  spec:
+    minReadySeconds: 10
+    progressDeadlineSeconds: 600
+    replicas: 2
+    revisionHistoryLimit: 3
+    selector:
+      matchLabels:
+        app: timepilot-release
+        delivery.timepilot/track: green
+    strategy:
+      rollingUpdate:
+        maxSurge: 1
+        maxUnavailable: 0
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2026-12-03T03:21:02+03:00"
+          prometheus.io/path: /metrics
+          prometheus.io/port: "9090"
+          prometheus.io/scrape: "true"
+        labels:
+          app: timepilot-release
+          app.kubernetes.io/component: web
+          app.kubernetes.io/name: timepilot
+          app.kubernetes.io/part-of: delivery-lab
+          delivery.timepilot/track: green
+      spec:
+        containers:
+        - args:
+          - server
+          env:
+          - name: DATABASE_URL
+            valueFrom:
+              secretKeyRef:
+                key: DATABASE_URL
+                name: timepilot-secrets
+          envFrom:
+          - configMapRef:
+              name: timepilot-config
+          image: timepilot:release-v2
+          imagePullPolicy: Never
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 3
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: http
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 2
+          name: timepilot
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          - containerPort: 9090
+            name: metrics
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 1
+            httpGet:
+              path: /readyz
+              port: http
+              scheme: HTTP
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 2
+          resources:
+            limits:
+              cpu: 250m
+              memory: 128Mi
+            requests:
+              cpu: 25m
+              memory: 32Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 65532
+          startupProbe:
+            failureThreshold: 30
+            httpGet:
+              path: /readyz
+              port: http
+              scheme: HTTP
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 1
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 20
+  status:
+    availableReplicas: 2
+    conditions:
+    - lastTransitionTime: "2026-12-03T00:19:47Z"
+      lastUpdateTime: "2026-12-03T00:19:47Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-03T00:08:08Z"
+      lastUpdateTime: "2026-12-03T00:21:30Z"
+      message: ReplicaSet "timepilot-release-green-55cb7454fd" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 2
+    readyReplicas: 2
+    replicas: 2
+    terminatingReplicas: 0
+    updatedReplicas: 2
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "4"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"delivery.timepilot/track":"rolling"},"name":"timepilot-release-rolling","namespace":"timepilot"},"spec":{"minReadySeconds":10,"replicas":2,"revisionHistoryLimit":3,"selector":{"matchLabels":{"app":"timepilot-release","delivery.timepilot/track":"rolling"}},"strategy":{"rollingUpdate":{"maxSurge":1,"maxUnavailable":0},"type":"RollingUpdate"},"template":{"metadata":{"annotations":{"prometheus.io/path":"/metrics","prometheus.io/port":"9090","prometheus.io/scrape":"true"},"labels":{"app":"timepilot-release","app.kubernetes.io/component":"web","app.kubernetes.io/name":"timepilot","app.kubernetes.io/part-of":"delivery-lab","delivery.timepilot/track":"rolling"}},"spec":{"containers":[{"args":["server"],"env":[{"name":"DATABASE_URL","valueFrom":{"secretKeyRef":{"key":"DATABASE_URL","name":"timepilot-secrets"}}}],"envFrom":[{"configMapRef":{"name":"timepilot-config"}}],"image":"timepilot:release-v1","imagePullPolicy":"Never","lifecycle":{"preStop":{"sleep":{"seconds":3}}},"livenessProbe":{"failureThreshold":3,"httpGet":{"path":"/healthz","port":"http"},"periodSeconds":10,"timeoutSeconds":2},"name":"timepilot","ports":[{"containerPort":8080,"name":"http"},{"containerPort":9090,"name":"metrics"}],"readinessProbe":{"failureThreshold":1,"httpGet":{"path":"/readyz","port":"http"},"periodSeconds":2,"timeoutSeconds":2},"resources":{"limits":{"cpu":"250m","memory":"128Mi"},"requests":{"cpu":"25m","memory":"32Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true,"runAsNonRoot":true,"runAsUser":65532},"startupProbe":{"failureThreshold":30,"httpGet":{"path":"/readyz","port":"http"},"periodSeconds":2}}],"terminationGracePeriodSeconds":20}}}}
+    creationTimestamp: "2026-12-03T00:07:41Z"
+    generation: 4
+    labels:
+      delivery.timepilot/track: rolling
+    name: timepilot-release-rolling
+    namespace: timepilot
+    resourceVersion: "62710"
+    uid: 43c9fe57-be55-48be-88b6-a19bf135ace2
+  spec:
+    minReadySeconds: 10
+    progressDeadlineSeconds: 600
+    replicas: 2
+    revisionHistoryLimit: 3
+    selector:
+      matchLabels:
+        app: timepilot-release
+        delivery.timepilot/track: rolling
+    strategy:
+      rollingUpdate:
+        maxSurge: 1
+        maxUnavailable: 0
+      type: RollingUpdate
+    template:
+      metadata:
+        annotations:
+          prometheus.io/path: /metrics
+          prometheus.io/port: "9090"
+          prometheus.io/scrape: "true"
+        labels:
+          app: timepilot-release
+          app.kubernetes.io/component: web
+          app.kubernetes.io/name: timepilot
+          app.kubernetes.io/part-of: delivery-lab
+          delivery.timepilot/track: rolling
+      spec:
+        containers:
+        - args:
+          - server
+          env:
+          - name: DATABASE_URL
+            valueFrom:
+              secretKeyRef:
+                key: DATABASE_URL
+                name: timepilot-secrets
+          envFrom:
+          - configMapRef:
+              name: timepilot-config
+          image: timepilot:release-v2
+          imagePullPolicy: Never
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 3
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: http
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 2
+          name: timepilot
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          - containerPort: 9090
+            name: metrics
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 1
+            httpGet:
+              path: /readyz
+              port: http
+              scheme: HTTP
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 2
+          resources:
+            limits:
+              cpu: 250m
+              memory: 128Mi
+            requests:
+              cpu: 25m
+              memory: 32Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 65532
+          startupProbe:
+            failureThreshold: 30
+            httpGet:
+              path: /readyz
+              port: http
+              scheme: HTTP
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 1
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 20
+  status:
+    availableReplicas: 2
+    conditions:
+    - lastTransitionTime: "2026-12-03T00:18:16Z"
+      lastUpdateTime: "2026-12-03T00:18:16Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    - lastTransitionTime: "2026-12-03T00:07:41Z"
+      lastUpdateTime: "2026-12-03T00:22:28Z"
+      message: ReplicaSet "timepilot-release-rolling-5d98fd899d" has successfully
+        progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    observedGeneration: 4
+    readyReplicas: 2
+    replicas: 2
+    terminatingReplicas: 0
+    updatedReplicas: 2
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "2"
+      deployment.kubernetes.io/max-replicas: "3"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-12-03T00:07:55Z"
+    generation: 3
+    labels:
+      app: timepilot-release
+      app.kubernetes.io/component: web
+      app.kubernetes.io/name: timepilot
+      app.kubernetes.io/part-of: delivery-lab
+      delivery.timepilot/track: blue
+      pod-template-hash: 6b9fc9bb6b
+    name: timepilot-release-blue-6b9fc9bb6b
+    namespace: timepilot
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: timepilot-release-blue
+      uid: 0fa4e614-3742-4e64-b357-81b4fc6db3c1
+    resourceVersion: "62427"
+    uid: 1efd6498-5c9f-4342-8447-6868ed6c4bd2
+  spec:
+    minReadySeconds: 10
+    replicas: 0
+    selector:
+      matchLabels:
+        app: timepilot-release
+        delivery.timepilot/track: blue
+        pod-template-hash: 6b9fc9bb6b
+    template:
+      metadata:
+        annotations:
+          prometheus.io/path: /metrics
+          prometheus.io/port: "9090"
+          prometheus.io/scrape: "true"
+        labels:
+          app: timepilot-release
+          app.kubernetes.io/component: web
+          app.kubernetes.io/name: timepilot
+          app.kubernetes.io/part-of: delivery-lab
+          delivery.timepilot/track: blue
+          pod-template-hash: 6b9fc9bb6b
+      spec:
+        containers:
+        - args:
+          - server
+          env:
+          - name: DATABASE_URL
+            valueFrom:
+              secretKeyRef:
+                key: DATABASE_URL
+                name: timepilot-secrets
+          envFrom:
+          - configMapRef:
+              name: timepilot-config
+          image: timepilot:release-v1
+          imagePullPolicy: Never
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 3
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: http
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 2
+          name: timepilot
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          - containerPort: 9090
+            name: metrics
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 1
+            httpGet:
+              path: /readyz
+              port: http
+              scheme: HTTP
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 2
+          resources:
+            limits:
+              cpu: 250m
+              memory: 128Mi
+            requests:
+              cpu: 25m
+              memory: 32Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 65532
+          startupProbe:
+            failureThreshold: 30
+            httpGet:
+              path: /readyz
+              port: http
+              scheme: HTTP
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 1
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 20
+  status:
+    observedGeneration: 3
+    replicas: 0
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "2"
+      deployment.kubernetes.io/max-replicas: "3"
+      deployment.kubernetes.io/revision: "2"
+    creationTimestamp: "2026-12-03T00:21:02Z"
+    generation: 2
+    labels:
+      app: timepilot-release
+      app.kubernetes.io/component: web
+      app.kubernetes.io/name: timepilot
+      app.kubernetes.io/part-of: delivery-lab
+      delivery.timepilot/track: blue
+      pod-template-hash: 6cfff6d8b8
+    name: timepilot-release-blue-6cfff6d8b8
+    namespace: timepilot
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: timepilot-release-blue
+      uid: 0fa4e614-3742-4e64-b357-81b4fc6db3c1
+    resourceVersion: "62365"
+    uid: ba7aed6d-e16b-48eb-bd60-2d900209d2e1
+  spec:
+    minReadySeconds: 10
+    replicas: 2
+    selector:
+      matchLabels:
+        app: timepilot-release
+        delivery.timepilot/track: blue
+        pod-template-hash: 6cfff6d8b8
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2026-12-03T03:21:02+03:00"
+          prometheus.io/path: /metrics
+          prometheus.io/port: "9090"
+          prometheus.io/scrape: "true"
+        labels:
+          app: timepilot-release
+          app.kubernetes.io/component: web
+          app.kubernetes.io/name: timepilot
+          app.kubernetes.io/part-of: delivery-lab
+          delivery.timepilot/track: blue
+          pod-template-hash: 6cfff6d8b8
+      spec:
+        containers:
+        - args:
+          - server
+          env:
+          - name: DATABASE_URL
+            valueFrom:
+              secretKeyRef:
+                key: DATABASE_URL
+                name: timepilot-secrets
+          envFrom:
+          - configMapRef:
+              name: timepilot-config
+          image: timepilot:release-v1
+          imagePullPolicy: Never
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 3
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: http
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 2
+          name: timepilot
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          - containerPort: 9090
+            name: metrics
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 1
+            httpGet:
+              path: /readyz
+              port: http
+              scheme: HTTP
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 2
+          resources:
+            limits:
+              cpu: 250m
+              memory: 128Mi
+            requests:
+              cpu: 25m
+              memory: 32Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 65532
+          startupProbe:
+            failureThreshold: 30
+            httpGet:
+              path: /readyz
+              port: http
+              scheme: HTTP
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 1
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 20
+  status:
+    availableReplicas: 2
+    fullyLabeledReplicas: 2
+    observedGeneration: 2
+    readyReplicas: 2
+    replicas: 2
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "2"
+      deployment.kubernetes.io/max-replicas: "3"
+      deployment.kubernetes.io/revision: "2"
+    creationTimestamp: "2026-12-03T00:21:02Z"
+    generation: 2
+    labels:
+      app: timepilot-release
+      app.kubernetes.io/component: web
+      app.kubernetes.io/name: timepilot
+      app.kubernetes.io/part-of: delivery-lab
+      delivery.timepilot/track: green
+      pod-template-hash: 55cb7454fd
+    name: timepilot-release-green-55cb7454fd
+    namespace: timepilot
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: timepilot-release-green
+      uid: b08562b9-261b-4ff5-8bd2-a89f0e147be9
+    resourceVersion: "62364"
+    uid: 381bdbe9-f665-42c4-b1fe-c9801d80b964
+  spec:
+    minReadySeconds: 10
+    replicas: 2
+    selector:
+      matchLabels:
+        app: timepilot-release
+        delivery.timepilot/track: green
+        pod-template-hash: 55cb7454fd
+    template:
+      metadata:
+        annotations:
+          kubectl.kubernetes.io/restartedAt: "2026-12-03T03:21:02+03:00"
+          prometheus.io/path: /metrics
+          prometheus.io/port: "9090"
+          prometheus.io/scrape: "true"
+        labels:
+          app: timepilot-release
+          app.kubernetes.io/component: web
+          app.kubernetes.io/name: timepilot
+          app.kubernetes.io/part-of: delivery-lab
+          delivery.timepilot/track: green
+          pod-template-hash: 55cb7454fd
+      spec:
+        containers:
+        - args:
+          - server
+          env:
+          - name: DATABASE_URL
+            valueFrom:
+              secretKeyRef:
+                key: DATABASE_URL
+                name: timepilot-secrets
+          envFrom:
+          - configMapRef:
+              name: timepilot-config
+          image: timepilot:release-v2
+          imagePullPolicy: Never
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 3
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: http
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 2
+          name: timepilot
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          - containerPort: 9090
+            name: metrics
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 1
+            httpGet:
+              path: /readyz
+              port: http
+              scheme: HTTP
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 2
+          resources:
+            limits:
+              cpu: 250m
+              memory: 128Mi
+            requests:
+              cpu: 25m
+              memory: 32Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 65532
+          startupProbe:
+            failureThreshold: 30
+            httpGet:
+              path: /readyz
+              port: http
+              scheme: HTTP
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 1
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 20
+  status:
+    availableReplicas: 2
+    fullyLabeledReplicas: 2
+    observedGeneration: 2
+    readyReplicas: 2
+    replicas: 2
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "2"
+      deployment.kubernetes.io/max-replicas: "3"
+      deployment.kubernetes.io/revision: "1"
+    creationTimestamp: "2026-12-03T00:08:08Z"
+    generation: 3
+    labels:
+      app: timepilot-release
+      app.kubernetes.io/component: web
+      app.kubernetes.io/name: timepilot
+      app.kubernetes.io/part-of: delivery-lab
+      delivery.timepilot/track: green
+      pod-template-hash: 67cdb8595b
+    name: timepilot-release-green-67cdb8595b
+    namespace: timepilot
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: timepilot-release-green
+      uid: b08562b9-261b-4ff5-8bd2-a89f0e147be9
+    resourceVersion: "62432"
+    uid: bbd094fa-4138-45e5-9f90-8edc461a188f
+  spec:
+    minReadySeconds: 10
+    replicas: 0
+    selector:
+      matchLabels:
+        app: timepilot-release
+        delivery.timepilot/track: green
+        pod-template-hash: 67cdb8595b
+    template:
+      metadata:
+        annotations:
+          prometheus.io/path: /metrics
+          prometheus.io/port: "9090"
+          prometheus.io/scrape: "true"
+        labels:
+          app: timepilot-release
+          app.kubernetes.io/component: web
+          app.kubernetes.io/name: timepilot
+          app.kubernetes.io/part-of: delivery-lab
+          delivery.timepilot/track: green
+          pod-template-hash: 67cdb8595b
+      spec:
+        containers:
+        - args:
+          - server
+          env:
+          - name: DATABASE_URL
+            valueFrom:
+              secretKeyRef:
+                key: DATABASE_URL
+                name: timepilot-secrets
+          envFrom:
+          - configMapRef:
+              name: timepilot-config
+          image: timepilot:release-v2
+          imagePullPolicy: Never
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 3
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: http
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 2
+          name: timepilot
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          - containerPort: 9090
+            name: metrics
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 1
+            httpGet:
+              path: /readyz
+              port: http
+              scheme: HTTP
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 2
+          resources:
+            limits:
+              cpu: 250m
+              memory: 128Mi
+            requests:
+              cpu: 25m
+              memory: 32Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 65532
+          startupProbe:
+            failureThreshold: 30
+            httpGet:
+              path: /readyz
+              port: http
+              scheme: HTTP
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 1
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 20
+  status:
+    observedGeneration: 3
+    replicas: 0
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "2"
+      deployment.kubernetes.io/max-replicas: "3"
+      deployment.kubernetes.io/revision: "4"
+      deployment.kubernetes.io/revision-history: "2"
+    creationTimestamp: "2026-12-03T00:08:48Z"
+    generation: 6
+    labels:
+      app: timepilot-release
+      app.kubernetes.io/component: web
+      app.kubernetes.io/name: timepilot
+      app.kubernetes.io/part-of: delivery-lab
+      delivery.timepilot/track: rolling
+      pod-template-hash: 5d98fd899d
+    name: timepilot-release-rolling-5d98fd899d
+    namespace: timepilot
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: timepilot-release-rolling
+      uid: 43c9fe57-be55-48be-88b6-a19bf135ace2
+    resourceVersion: "62685"
+    uid: 95b01f7a-fd6a-48fc-bbc0-73f06daa04dd
+  spec:
+    minReadySeconds: 10
+    replicas: 2
+    selector:
+      matchLabels:
+        app: timepilot-release
+        delivery.timepilot/track: rolling
+        pod-template-hash: 5d98fd899d
+    template:
+      metadata:
+        annotations:
+          prometheus.io/path: /metrics
+          prometheus.io/port: "9090"
+          prometheus.io/scrape: "true"
+        labels:
+          app: timepilot-release
+          app.kubernetes.io/component: web
+          app.kubernetes.io/name: timepilot
+          app.kubernetes.io/part-of: delivery-lab
+          delivery.timepilot/track: rolling
+          pod-template-hash: 5d98fd899d
+      spec:
+        containers:
+        - args:
+          - server
+          env:
+          - name: DATABASE_URL
+            valueFrom:
+              secretKeyRef:
+                key: DATABASE_URL
+                name: timepilot-secrets
+          envFrom:
+          - configMapRef:
+              name: timepilot-config
+          image: timepilot:release-v2
+          imagePullPolicy: Never
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 3
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: http
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 2
+          name: timepilot
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          - containerPort: 9090
+            name: metrics
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 1
+            httpGet:
+              path: /readyz
+              port: http
+              scheme: HTTP
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 2
+          resources:
+            limits:
+              cpu: 250m
+              memory: 128Mi
+            requests:
+              cpu: 25m
+              memory: 32Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 65532
+          startupProbe:
+            failureThreshold: 30
+            httpGet:
+              path: /readyz
+              port: http
+              scheme: HTTP
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 1
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 20
+  status:
+    availableReplicas: 2
+    fullyLabeledReplicas: 2
+    observedGeneration: 6
+    readyReplicas: 2
+    replicas: 2
+    terminatingReplicas: 0
+- apiVersion: apps/v1
+  kind: ReplicaSet
+  metadata:
+    annotations:
+      deployment.kubernetes.io/desired-replicas: "2"
+      deployment.kubernetes.io/max-replicas: "3"
+      deployment.kubernetes.io/revision: "3"
+      deployment.kubernetes.io/revision-history: "1"
+    creationTimestamp: "2026-12-03T00:07:41Z"
+    generation: 7
+    labels:
+      app: timepilot-release
+      app.kubernetes.io/component: web
+      app.kubernetes.io/name: timepilot
+      app.kubernetes.io/part-of: delivery-lab
+      delivery.timepilot/track: rolling
+      pod-template-hash: 5f4747bdd5
+    name: timepilot-release-rolling-5f4747bdd5
+    namespace: timepilot
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Deployment
+      name: timepilot-release-rolling
+      uid: 43c9fe57-be55-48be-88b6-a19bf135ace2
+    resourceVersion: "62708"
+    uid: b87a5314-734c-4ecf-80f8-450fd5ec41cf
+  spec:
+    minReadySeconds: 10
+    replicas: 0
+    selector:
+      matchLabels:
+        app: timepilot-release
+        delivery.timepilot/track: rolling
+        pod-template-hash: 5f4747bdd5
+    template:
+      metadata:
+        annotations:
+          prometheus.io/path: /metrics
+          prometheus.io/port: "9090"
+          prometheus.io/scrape: "true"
+        labels:
+          app: timepilot-release
+          app.kubernetes.io/component: web
+          app.kubernetes.io/name: timepilot
+          app.kubernetes.io/part-of: delivery-lab
+          delivery.timepilot/track: rolling
+          pod-template-hash: 5f4747bdd5
+      spec:
+        containers:
+        - args:
+          - server
+          env:
+          - name: DATABASE_URL
+            valueFrom:
+              secretKeyRef:
+                key: DATABASE_URL
+                name: timepilot-secrets
+          envFrom:
+          - configMapRef:
+              name: timepilot-config
+          image: timepilot:release-v1
+          imagePullPolicy: Never
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 3
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /healthz
+              port: http
+              scheme: HTTP
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 2
+          name: timepilot
+          ports:
+          - containerPort: 8080
+            name: http
+            protocol: TCP
+          - containerPort: 9090
+            name: metrics
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 1
+            httpGet:
+              path: /readyz
+              port: http
+              scheme: HTTP
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 2
+          resources:
+            limits:
+              cpu: 250m
+              memory: 128Mi
+            requests:
+              cpu: 25m
+              memory: 32Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+              - ALL
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 65532
+          startupProbe:
+            failureThreshold: 30
+            httpGet:
+              path: /readyz
+              port: http
+              scheme: HTTP
+            periodSeconds: 2
+            successThreshold: 1
+            timeoutSeconds: 1
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 20
+  status:
+    observedGeneration: 7
+    replicas: 0
+    terminatingReplicas: 0
+kind: List
+metadata:
+  resourceVersion: ""

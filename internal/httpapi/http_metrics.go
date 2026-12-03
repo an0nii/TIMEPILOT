@@ -9,6 +9,11 @@ import (
 
 func (a *API) observeHTTP(next http.Handler, mux *http.ServeMux) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Timepilot-Version", a.version)
+		w.Header().Set("X-Timepilot-Pod", a.instance)
+		if requestID := r.Header.Get("X-Request-ID"); requestID != "" {
+			w.Header().Set("X-Timepilot-Request-ID", requestID)
+		}
 		started := time.Now()
 		a.metrics.inFlight.Inc()
 		defer a.metrics.inFlight.Dec()

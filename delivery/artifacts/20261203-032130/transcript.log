@@ -1,0 +1,354 @@
+[03:21:30] TimePilot delivery demo; URL=http://127.0.0.1:8080; artifacts=/Users/antonbarabulya/GolandProjects/timepilot/delivery/artifacts/20261203-032130
+[03:21:30] === 1. ROLLING: two ready replicas; v1 -> v2 under continuous requests ===
+[03:21:30] $ kubectl -n timepilot set image deployment/timepilot-release-rolling timepilot=timepilot:release-v1
+[03:21:30] deployment.apps/timepilot-release-rolling image updated
+[03:21:30] $ kubectl -n timepilot rollout status deployment/timepilot-release-rolling --timeout=180s
+[03:21:57] Waiting for deployment "timepilot-release-rolling" rollout to finish: 0 out of 2 new replicas have been updated...
+Waiting for deployment "timepilot-release-rolling" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "timepilot-release-rolling" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "timepilot-release-rolling" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "timepilot-release-rolling" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "timepilot-release-rolling" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "timepilot-release-rolling" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "timepilot-release-rolling" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "timepilot-release-rolling" rollout to finish: 1 old replicas are pending termination...
+deployment "timepilot-release-rolling" successfully rolled out
+[03:21:57] $ kubectl -n timepilot apply -f delivery/routes/rolling.yaml
+[03:21:57] httproute.gateway.networking.k8s.io/timepilot-delivery configured
+[03:21:58] HTTPRoute Accepted=True ResolvedRefs=True generation=8
+[03:22:01] Data plane converged: v1
+[03:22:01] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-t77ws
+[03:22:01] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:01] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-t77ws
+[03:22:02] Observed distribution: v1=20/20 (100.0%)
+[03:22:02] Pods serving requests: timepilot-release-rolling-5f4747bdd5-6mzwd, timepilot-release-rolling-5f4747bdd5-t77ws
+[03:22:02] $ kubectl -n timepilot set image deployment/timepilot-release-rolling timepilot=timepilot:release-v2
+[03:22:02] deployment.apps/timepilot-release-rolling image updated
+[03:22:02] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:02] Rolling status: {"observedGeneration": 3, "replicas": 2, "updatedReplicas": 2, "readyReplicas": 2, "availableReplicas": 2}
+[03:22:02] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:02] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-t77ws
+[03:22:02] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-t77ws
+[03:22:03] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-t77ws
+[03:22:03] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-t77ws
+[03:22:03] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:03] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:03] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:04] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:04] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-t77ws
+[03:22:04] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-t77ws
+[03:22:04] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:05] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-t77ws
+[03:22:05] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-t77ws
+[03:22:05] Rolling status: {"observedGeneration": 4, "replicas": 3, "updatedReplicas": 1, "readyReplicas": 3, "availableReplicas": 2}
+[03:22:05] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:05] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:06] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:06] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:06] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:06] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:06] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-t77ws
+[03:22:07] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:07] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:07] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:07] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-t77ws
+[03:22:07] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-t77ws
+[03:22:08] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:08] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:08] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-t77ws
+[03:22:08] Rolling status: {"observedGeneration": 4, "replicas": 3, "updatedReplicas": 1, "readyReplicas": 3, "availableReplicas": 2}
+[03:22:08] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:09] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:09] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:09] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:09] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:09] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:10] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:10] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-t77ws
+[03:22:10] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:10] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:10] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-t77ws
+[03:22:11] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-t77ws
+[03:22:11] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:11] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:11] Rolling status: {"observedGeneration": 4, "replicas": 3, "updatedReplicas": 1, "readyReplicas": 3, "availableReplicas": 2}
+[03:22:11] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-t77ws
+[03:22:12] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:12] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:12] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:12] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-t77ws
+[03:22:13] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:13] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-t77ws
+[03:22:13] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:13] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-t77ws
+[03:22:13] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:14] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:14] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:14] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:14] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:14] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-t77ws
+[03:22:15] Rolling status: {"observedGeneration": 4, "replicas": 3, "updatedReplicas": 1, "readyReplicas": 3, "availableReplicas": 3}
+[03:22:15] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:15] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:15] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:15] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:16] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:16] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:16] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:16] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:17] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:17] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:17] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:17] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:17] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:18] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:18] Rolling status: {"observedGeneration": 4, "replicas": 3, "updatedReplicas": 2, "readyReplicas": 2, "availableReplicas": 2}
+[03:22:18] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:18] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:18] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-7sscv
+[03:22:19] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-7sscv
+[03:22:19] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:19] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:19] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:20] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:20] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-7sscv
+[03:22:20] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:20] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-7sscv
+[03:22:20] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:21] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:21] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:21] Rolling status: {"observedGeneration": 4, "replicas": 3, "updatedReplicas": 2, "readyReplicas": 3, "availableReplicas": 2}
+[03:22:21] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:21] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:22] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-7sscv
+[03:22:22] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:22] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:22] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-7sscv
+[03:22:22] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-7sscv
+[03:22:23] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:23] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:23] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:23] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-7sscv
+[03:22:23] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-7sscv
+[03:22:24] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:24] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:24] Rolling status: {"observedGeneration": 4, "replicas": 3, "updatedReplicas": 2, "readyReplicas": 3, "availableReplicas": 2}
+[03:22:24] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-7sscv
+[03:22:24] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:25] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:25] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:25] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:25] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-7sscv
+[03:22:25] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-7sscv
+[03:22:26] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:26] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-7sscv
+[03:22:26] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:26] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-7sscv
+[03:22:27] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-7sscv
+[03:22:27] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:27] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-7sscv
+[03:22:27] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:27] Rolling status: {"observedGeneration": 4, "replicas": 3, "updatedReplicas": 2, "readyReplicas": 3, "availableReplicas": 2}
+[03:22:27] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:28] HTTP 200 version=v1 pod=timepilot-release-rolling-5f4747bdd5-6mzwd
+[03:22:28] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:28] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:28] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:29] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-7sscv
+[03:22:29] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-7sscv
+[03:22:29] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:29] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:29] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:30] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-7sscv
+[03:22:30] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:30] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-7sscv
+[03:22:30] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-7sscv
+[03:22:30] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-7sscv
+[03:22:30] Rolling status: {"observedGeneration": 4, "replicas": 2, "updatedReplicas": 2, "readyReplicas": 2, "availableReplicas": 2}
+[03:22:30] $ kubectl -n timepilot rollout status deployment/timepilot-release-rolling --timeout=180s
+[03:22:31] deployment "timepilot-release-rolling" successfully rolled out
+[03:22:32] Data plane converged: v2
+[03:22:32] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:32] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:32] HTTP 200 version=v2 pod=timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:32] Observed distribution: v2=20/20 (100.0%)
+[03:22:32] Pods serving requests: timepilot-release-rolling-5d98fd899d-7sscv, timepilot-release-rolling-5d98fd899d-pngxj
+[03:22:32] $ kubectl -n timepilot get pods -l app.kubernetes.io/part-of=delivery-lab -o wide
+[03:22:32] Saved 01-rolling-pods.log (7 lines)
+[03:22:32] NAME                                         READY   STATUS    RESTARTS   AGE   IP             NODE       NOMINATED NODE   READINESS GATES
+timepilot-release-blue-6cfff6d8b8-5v77j      1/1     Running   0          90s   10.244.0.98    minikube   <none>           <none>
+timepilot-release-blue-6cfff6d8b8-8f9bf      1/1     Running   0          75s   10.244.0.100   minikube   <none>           <none>
+timepilot-release-green-55cb7454fd-b2f69     1/1     Running   0          90s   10.244.0.97    minikube   <none>           <none>
+timepilot-release-green-55cb7454fd-b6l6p     1/1     Running   0          75s   10.244.0.99    minikube   <none>           <none>
+timepilot-release-rolling-5d98fd899d-7sscv   1/1     Running   0          17s   10.244.0.104   minikube   <none>           <none>
+timepilot-release-rolling-5d98fd899d-pngxj   1/1     Running   0          30s   10.244.0.103   minikube   <none>           <none>
+[03:22:32] $ kubectl -n timepilot get deployments,replicasets -l delivery.timepilot/track -o yaml
+[03:22:32] Saved 01-rolling-workloads.yaml (1200 lines)
+[03:22:32] $ kubectl -n timepilot get httproute timepilot-delivery -o yaml
+[03:22:32] Saved 01-rolling-route.yaml (48 lines)
+[03:22:32] PASS: rolling
+[03:22:34] === 2. BLUE/GREEN: switch active Service selector, then rollback ===
+[03:22:34] $ kubectl -n timepilot patch service timepilot-active --type=merge -p '{"spec": {"selector": {"delivery.timepilot/track": "blue"}}}'
+[03:22:34] service/timepilot-active patched (no change)
+[03:22:34] $ kubectl -n timepilot apply -f delivery/routes/blue-green.yaml
+[03:22:35] httproute.gateway.networking.k8s.io/timepilot-delivery configured
+[03:22:35] HTTPRoute Accepted=True ResolvedRefs=True generation=9
+[03:22:38] Data plane converged: v1
+[03:22:38] HTTP 200 version=v1 pod=timepilot-release-blue-6cfff6d8b8-5v77j
+[03:22:38] HTTP 200 version=v1 pod=timepilot-release-blue-6cfff6d8b8-5v77j
+[03:22:38] HTTP 200 version=v1 pod=timepilot-release-blue-6cfff6d8b8-8f9bf
+[03:22:38] Observed distribution: v1=20/20 (100.0%)
+[03:22:38] Pods serving requests: timepilot-release-blue-6cfff6d8b8-5v77j, timepilot-release-blue-6cfff6d8b8-8f9bf
+[03:22:38] $ kubectl -n timepilot patch service timepilot-active --type=merge -p '{"spec": {"selector": {"delivery.timepilot/track": "green"}}}'
+[03:22:39] service/timepilot-active patched
+[03:22:40] Data plane converged: v2
+[03:22:40] HTTP 200 version=v2 pod=timepilot-release-green-55cb7454fd-b6l6p
+[03:22:40] HTTP 200 version=v2 pod=timepilot-release-green-55cb7454fd-b6l6p
+[03:22:40] HTTP 200 version=v2 pod=timepilot-release-green-55cb7454fd-b6l6p
+[03:22:40] Observed distribution: v2=20/20 (100.0%)
+[03:22:40] Pods serving requests: timepilot-release-green-55cb7454fd-b2f69, timepilot-release-green-55cb7454fd-b6l6p
+[03:22:40] $ kubectl -n timepilot patch service timepilot-active --type=merge -p '{"spec": {"selector": {"delivery.timepilot/track": "blue"}}}'
+[03:22:40] service/timepilot-active patched
+[03:22:42] Data plane converged: v1
+[03:22:42] HTTP 200 version=v1 pod=timepilot-release-blue-6cfff6d8b8-8f9bf
+[03:22:42] HTTP 200 version=v1 pod=timepilot-release-blue-6cfff6d8b8-5v77j
+[03:22:42] HTTP 200 version=v1 pod=timepilot-release-blue-6cfff6d8b8-5v77j
+[03:22:42] Observed distribution: v1=20/20 (100.0%)
+[03:22:42] Pods serving requests: timepilot-release-blue-6cfff6d8b8-5v77j, timepilot-release-blue-6cfff6d8b8-8f9bf
+[03:22:42] $ kubectl -n timepilot get pods -l app.kubernetes.io/part-of=delivery-lab -o wide
+[03:22:42] Saved 02-blue-green-pods.log (7 lines)
+[03:22:42] NAME                                         READY   STATUS    RESTARTS   AGE    IP             NODE       NOMINATED NODE   READINESS GATES
+timepilot-release-blue-6cfff6d8b8-5v77j      1/1     Running   0          100s   10.244.0.98    minikube   <none>           <none>
+timepilot-release-blue-6cfff6d8b8-8f9bf      1/1     Running   0          85s    10.244.0.100   minikube   <none>           <none>
+timepilot-release-green-55cb7454fd-b2f69     1/1     Running   0          100s   10.244.0.97    minikube   <none>           <none>
+timepilot-release-green-55cb7454fd-b6l6p     1/1     Running   0          85s    10.244.0.99    minikube   <none>           <none>
+timepilot-release-rolling-5d98fd899d-7sscv   1/1     Running   0          27s    10.244.0.104   minikube   <none>           <none>
+timepilot-release-rolling-5d98fd899d-pngxj   1/1     Running   0          40s    10.244.0.103   minikube   <none>           <none>
+[03:22:42] $ kubectl -n timepilot get deployments,replicasets -l delivery.timepilot/track -o yaml
+[03:22:42] Saved 02-blue-green-workloads.yaml (1200 lines)
+[03:22:42] $ kubectl -n timepilot get httproute timepilot-delivery -o yaml
+[03:22:42] Saved 02-blue-green-route.yaml (48 lines)
+[03:22:42] PASS: blue-green
+[03:22:44] === 3. CANARY: weights 90/10 -> 50/50 -> 0/100 ===
+[03:22:44] Requested weights: v1=90, v2=10
+[03:22:44] $ kubectl -n timepilot apply -f delivery/routes/canary-90-10.yaml
+[03:22:44] httproute.gateway.networking.k8s.io/timepilot-delivery configured
+[03:22:44] HTTPRoute Accepted=True ResolvedRefs=True generation=10
+[03:22:46] HTTP 200 version=v1 pod=timepilot-release-blue-6cfff6d8b8-8f9bf
+[03:22:46] HTTP 200 version=v1 pod=timepilot-release-blue-6cfff6d8b8-8f9bf
+[03:22:46] HTTP 200 version=v1 pod=timepilot-release-blue-6cfff6d8b8-8f9bf
+[03:22:50] Observed distribution: v1=269/300 (89.7%), v2=31/300 (10.3%)
+[03:22:50] Pods serving requests: timepilot-release-blue-6cfff6d8b8-5v77j, timepilot-release-blue-6cfff6d8b8-8f9bf, timepilot-release-green-55cb7454fd-b2f69, timepilot-release-green-55cb7454fd-b6l6p
+[03:22:50] $ kubectl -n timepilot get httproute timepilot-delivery -o yaml
+[03:22:50] Saved 03-canary-90-10.yaml (53 lines)
+[03:22:50] Requested weights: v1=50, v2=50
+[03:22:50] $ kubectl -n timepilot apply -f delivery/routes/canary-50-50.yaml
+[03:22:50] httproute.gateway.networking.k8s.io/timepilot-delivery configured
+[03:22:50] HTTPRoute Accepted=True ResolvedRefs=True generation=11
+[03:22:52] HTTP 200 version=v1 pod=timepilot-release-blue-6cfff6d8b8-5v77j
+[03:22:52] HTTP 200 version=v1 pod=timepilot-release-blue-6cfff6d8b8-8f9bf
+[03:22:52] HTTP 200 version=v2 pod=timepilot-release-green-55cb7454fd-b2f69
+[03:22:54] Observed distribution: v1=151/300 (50.3%), v2=149/300 (49.7%)
+[03:22:54] Pods serving requests: timepilot-release-blue-6cfff6d8b8-5v77j, timepilot-release-blue-6cfff6d8b8-8f9bf, timepilot-release-green-55cb7454fd-b2f69, timepilot-release-green-55cb7454fd-b6l6p
+[03:22:54] $ kubectl -n timepilot get httproute timepilot-delivery -o yaml
+[03:22:54] Saved 03-canary-50-50.yaml (53 lines)
+[03:22:54] Requested weights: v1=0, v2=100
+[03:22:54] $ kubectl -n timepilot apply -f delivery/routes/canary-0-100.yaml
+[03:22:54] httproute.gateway.networking.k8s.io/timepilot-delivery configured
+[03:22:54] HTTPRoute Accepted=True ResolvedRefs=True generation=12
+[03:22:57] Data plane converged: v2
+[03:22:57] HTTP 200 version=v2 pod=timepilot-release-green-55cb7454fd-b2f69
+[03:22:57] HTTP 200 version=v2 pod=timepilot-release-green-55cb7454fd-b6l6p
+[03:22:57] HTTP 200 version=v2 pod=timepilot-release-green-55cb7454fd-b6l6p
+[03:22:58] Observed distribution: v2=300/300 (100.0%)
+[03:22:58] Pods serving requests: timepilot-release-green-55cb7454fd-b2f69, timepilot-release-green-55cb7454fd-b6l6p
+[03:22:58] $ kubectl -n timepilot get httproute timepilot-delivery -o yaml
+[03:22:58] Saved 03-canary-0-100.yaml (53 lines)
+[03:22:58] PASS: canary
+[03:23:00] === 4. A/B: X-Timepilot-Audience: beta -> v2; others -> v1 ===
+[03:23:00] $ kubectl -n timepilot apply -f delivery/routes/ab.yaml
+[03:23:01] httproute.gateway.networking.k8s.io/timepilot-delivery configured
+[03:23:01] HTTPRoute Accepted=True ResolvedRefs=True generation=13
+[03:23:04] Data plane converged: v1
+[03:23:05] Data plane converged: v2
+[03:23:05] HTTP 200 version=v1 pod=timepilot-release-blue-6cfff6d8b8-5v77j
+[03:23:05] HTTP 200 version=v1 pod=timepilot-release-blue-6cfff6d8b8-5v77j
+[03:23:05] HTTP 200 version=v1 pod=timepilot-release-blue-6cfff6d8b8-5v77j
+[03:23:05] Observed distribution: v1=20/20 (100.0%)
+[03:23:05] Pods serving requests: timepilot-release-blue-6cfff6d8b8-5v77j, timepilot-release-blue-6cfff6d8b8-8f9bf
+[03:23:05] HTTP 200 version=v2 pod=timepilot-release-green-55cb7454fd-b6l6p
+[03:23:05] HTTP 200 version=v2 pod=timepilot-release-green-55cb7454fd-b6l6p
+[03:23:05] HTTP 200 version=v2 pod=timepilot-release-green-55cb7454fd-b2f69
+[03:23:05] Observed distribution: v2=20/20 (100.0%)
+[03:23:05] Pods serving requests: timepilot-release-green-55cb7454fd-b2f69, timepilot-release-green-55cb7454fd-b6l6p
+[03:23:05] HTTP 200 version=v1 pod=timepilot-release-blue-6cfff6d8b8-8f9bf
+[03:23:05] HTTP 200 version=v1 pod=timepilot-release-blue-6cfff6d8b8-5v77j
+[03:23:05] HTTP 200 version=v1 pod=timepilot-release-blue-6cfff6d8b8-5v77j
+[03:23:05] Observed distribution: v1=20/20 (100.0%)
+[03:23:05] Pods serving requests: timepilot-release-blue-6cfff6d8b8-5v77j, timepilot-release-blue-6cfff6d8b8-8f9bf
+[03:23:05] Shared state check: create via v1, read via v2, delete the demo task
+[03:23:05] PASS: task 9745 created by v1 and read by v2
+[03:23:05] $ kubectl -n timepilot get pods -l app.kubernetes.io/part-of=delivery-lab -o wide
+[03:23:05] Saved 04-ab-pods.log (7 lines)
+[03:23:05] NAME                                         READY   STATUS    RESTARTS   AGE    IP             NODE       NOMINATED NODE   READINESS GATES
+timepilot-release-blue-6cfff6d8b8-5v77j      1/1     Running   0          2m3s   10.244.0.98    minikube   <none>           <none>
+timepilot-release-blue-6cfff6d8b8-8f9bf      1/1     Running   0          108s   10.244.0.100   minikube   <none>           <none>
+timepilot-release-green-55cb7454fd-b2f69     1/1     Running   0          2m3s   10.244.0.97    minikube   <none>           <none>
+timepilot-release-green-55cb7454fd-b6l6p     1/1     Running   0          108s   10.244.0.99    minikube   <none>           <none>
+timepilot-release-rolling-5d98fd899d-7sscv   1/1     Running   0          50s    10.244.0.104   minikube   <none>           <none>
+timepilot-release-rolling-5d98fd899d-pngxj   1/1     Running   0          63s    10.244.0.103   minikube   <none>           <none>
+[03:23:05] $ kubectl -n timepilot get deployments,replicasets -l delivery.timepilot/track -o yaml
+[03:23:05] Saved 04-ab-workloads.yaml (1200 lines)
+[03:23:05] $ kubectl -n timepilot get httproute timepilot-delivery -o yaml
+[03:23:05] Saved 04-ab-route.yaml (62 lines)
+[03:23:05] PASS: ab
+[03:23:07] === 5. SHADOW: client receives v1; the same GET is copied to v2 ===
+[03:23:07] $ kubectl -n timepilot apply -f delivery/routes/shadow.yaml
+[03:23:08] httproute.gateway.networking.k8s.io/timepilot-delivery configured
+[03:23:08] HTTPRoute Accepted=True ResolvedRefs=True generation=14
+[03:23:11] Data plane converged: v1
+[03:23:11] Client: version=v1 status=200 request_id=2f608ba7-a269-402b-ac0d-8d98a37adee1
+[03:23:11] Client: version=v1 status=200 request_id=0b468274-4692-4a85-b6bc-982b1dae4a14
+[03:23:11] Client: version=v1 status=200 request_id=ce0eb2de-bedd-4ac6-be08-6f2e2970de8d
+[03:23:11] Client: version=v1 status=200 request_id=873f11ae-adbb-464b-9ac3-120c8ecf5c7c
+[03:23:11] Client: version=v1 status=200 request_id=6cb2f117-7a41-4925-81af-4a407a49c93c
+[03:23:11] Client: version=v1 status=200 request_id=8603adf9-ecaa-470b-a13f-83826c0c301a
+[03:23:11] Client: version=v1 status=200 request_id=92153214-938b-4769-970c-6b1205c6aadb
+[03:23:11] Client: version=v1 status=200 request_id=22faa12f-2489-4422-9c9e-14c15e4b067e
+[03:23:11] Client: version=v1 status=200 request_id=779dbf98-1e02-4ff2-8b5e-9a4b41e6ede9
+[03:23:11] Client: version=v1 status=200 request_id=cf6fe8b8-dc90-4aeb-833e-fb53cba2ac39
+[03:23:11] Backend blue: {"timestamp": "2026-12-03T00:23:11.254926364Z", "level": "info", "message": "request", "service.name": "timepilot", "service.version": "v1", "process.type": "server", "http.method": "GET", "url.path": "/api/v1/tasks", "http.status_code": 200, "http.response.body.size": 4409, "duration_ms": 5, "pod": "timepilot-release-blue-6cfff6d8b8-5v77j", "http.request.id": "2f608ba7-a269-402b-ac0d-8d98a37adee1"}
+[03:23:11] Backend blue: {"timestamp": "2026-12-03T00:23:11.289836619Z", "level": "info", "message": "request", "service.name": "timepilot", "service.version": "v1", "process.type": "server", "http.method": "GET", "url.path": "/api/v1/tasks", "http.status_code": 200, "http.response.body.size": 4409, "duration_ms": 0, "pod": "timepilot-release-blue-6cfff6d8b8-5v77j", "http.request.id": "92153214-938b-4769-970c-6b1205c6aadb"}
+[03:23:11] Backend blue: {"timestamp": "2026-12-03T00:23:11.299845537Z", "level": "info", "message": "request", "service.name": "timepilot", "service.version": "v1", "process.type": "server", "http.method": "GET", "url.path": "/api/v1/tasks", "http.status_code": 200, "http.response.body.size": 4409, "duration_ms": 0, "pod": "timepilot-release-blue-6cfff6d8b8-5v77j", "http.request.id": "779dbf98-1e02-4ff2-8b5e-9a4b41e6ede9"}
+[03:23:11] Backend blue: {"timestamp": "2026-12-03T00:23:11.308172357Z", "level": "info", "message": "request", "service.name": "timepilot", "service.version": "v1", "process.type": "server", "http.method": "GET", "url.path": "/api/v1/tasks", "http.status_code": 200, "http.response.body.size": 4409, "duration_ms": 0, "pod": "timepilot-release-blue-6cfff6d8b8-5v77j", "http.request.id": "cf6fe8b8-dc90-4aeb-833e-fb53cba2ac39"}
+[03:23:11] Backend blue: {"timestamp": "2026-12-03T00:23:11.263070771Z", "level": "info", "message": "request", "service.name": "timepilot", "service.version": "v1", "process.type": "server", "http.method": "GET", "url.path": "/api/v1/tasks", "http.status_code": 200, "http.response.body.size": 4409, "duration_ms": 1, "pod": "timepilot-release-blue-6cfff6d8b8-8f9bf", "http.request.id": "0b468274-4692-4a85-b6bc-982b1dae4a14"}
+[03:23:11] Backend blue: {"timestamp": "2026-12-03T00:23:11.268770885Z", "level": "info", "message": "request", "service.name": "timepilot", "service.version": "v1", "process.type": "server", "http.method": "GET", "url.path": "/api/v1/tasks", "http.status_code": 200, "http.response.body.size": 4409, "duration_ms": 0, "pod": "timepilot-release-blue-6cfff6d8b8-8f9bf", "http.request.id": "ce0eb2de-bedd-4ac6-be08-6f2e2970de8d"}
+[03:23:11] Backend blue: {"timestamp": "2026-12-03T00:23:11.273500807Z", "level": "info", "message": "request", "service.name": "timepilot", "service.version": "v1", "process.type": "server", "http.method": "GET", "url.path": "/api/v1/tasks", "http.status_code": 200, "http.response.body.size": 4409, "duration_ms": 0, "pod": "timepilot-release-blue-6cfff6d8b8-8f9bf", "http.request.id": "873f11ae-adbb-464b-9ac3-120c8ecf5c7c"}
+[03:23:11] Backend blue: {"timestamp": "2026-12-03T00:23:11.278570556Z", "level": "info", "message": "request", "service.name": "timepilot", "service.version": "v1", "process.type": "server", "http.method": "GET", "url.path": "/api/v1/tasks", "http.status_code": 200, "http.response.body.size": 4409, "duration_ms": 0, "pod": "timepilot-release-blue-6cfff6d8b8-8f9bf", "http.request.id": "6cb2f117-7a41-4925-81af-4a407a49c93c"}
+[03:23:11] Backend blue: {"timestamp": "2026-12-03T00:23:11.285055448Z", "level": "info", "message": "request", "service.name": "timepilot", "service.version": "v1", "process.type": "server", "http.method": "GET", "url.path": "/api/v1/tasks", "http.status_code": 200, "http.response.body.size": 4409, "duration_ms": 0, "pod": "timepilot-release-blue-6cfff6d8b8-8f9bf", "http.request.id": "8603adf9-ecaa-470b-a13f-83826c0c301a"}
+[03:23:11] Backend blue: {"timestamp": "2026-12-03T00:23:11.293902677Z", "level": "info", "message": "request", "service.name": "timepilot", "service.version": "v1", "process.type": "server", "http.method": "GET", "url.path": "/api/v1/tasks", "http.status_code": 200, "http.response.body.size": 4409, "duration_ms": 0, "pod": "timepilot-release-blue-6cfff6d8b8-8f9bf", "http.request.id": "22faa12f-2489-4422-9c9e-14c15e4b067e"}
+[03:23:11] Backend green: {"timestamp": "2026-12-03T00:23:11.251401673Z", "level": "info", "message": "request", "service.name": "timepilot", "service.version": "v2", "process.type": "server", "http.method": "GET", "url.path": "/api/v1/tasks", "http.status_code": 200, "http.response.body.size": 4409, "duration_ms": 2, "pod": "timepilot-release-green-55cb7454fd-b2f69", "http.request.id": "2f608ba7-a269-402b-ac0d-8d98a37adee1"}
+[03:23:11] Backend green: {"timestamp": "2026-12-03T00:23:11.261689252Z", "level": "info", "message": "request", "service.name": "timepilot", "service.version": "v2", "process.type": "server", "http.method": "GET", "url.path": "/api/v1/tasks", "http.status_code": 200, "http.response.body.size": 4409, "duration_ms": 0, "pod": "timepilot-release-green-55cb7454fd-b2f69", "http.request.id": "0b468274-4692-4a85-b6bc-982b1dae4a14"}
+[03:23:11] Backend green: {"timestamp": "2026-12-03T00:23:11.26904963Z", "level": "info", "message": "request", "service.name": "timepilot", "service.version": "v2", "process.type": "server", "http.method": "GET", "url.path": "/api/v1/tasks", "http.status_code": 200, "http.response.body.size": 4409, "duration_ms": 0, "pod": "timepilot-release-green-55cb7454fd-b2f69", "http.request.id": "ce0eb2de-bedd-4ac6-be08-6f2e2970de8d"}
+[03:23:11] Backend green: {"timestamp": "2026-12-03T00:23:11.27350214Z", "level": "info", "message": "request", "service.name": "timepilot", "service.version": "v2", "process.type": "server", "http.method": "GET", "url.path": "/api/v1/tasks", "http.status_code": 200, "http.response.body.size": 4409, "duration_ms": 0, "pod": "timepilot-release-green-55cb7454fd-b2f69", "http.request.id": "873f11ae-adbb-464b-9ac3-120c8ecf5c7c"}
+[03:23:11] Backend green: {"timestamp": "2026-12-03T00:23:11.299523667Z", "level": "info", "message": "request", "service.name": "timepilot", "service.version": "v2", "process.type": "server", "http.method": "GET", "url.path": "/api/v1/tasks", "http.status_code": 200, "http.response.body.size": 4409, "duration_ms": 0, "pod": "timepilot-release-green-55cb7454fd-b2f69", "http.request.id": "779dbf98-1e02-4ff2-8b5e-9a4b41e6ede9"}
+[03:23:11] Backend green: {"timestamp": "2026-12-03T00:23:11.308541393Z", "level": "info", "message": "request", "service.name": "timepilot", "service.version": "v2", "process.type": "server", "http.method": "GET", "url.path": "/api/v1/tasks", "http.status_code": 200, "http.response.body.size": 4409, "duration_ms": 0, "pod": "timepilot-release-green-55cb7454fd-b2f69", "http.request.id": "cf6fe8b8-dc90-4aeb-833e-fb53cba2ac39"}
+[03:23:11] Backend green: {"timestamp": "2026-12-03T00:23:11.280894684Z", "level": "info", "message": "request", "service.name": "timepilot", "service.version": "v2", "process.type": "server", "http.method": "GET", "url.path": "/api/v1/tasks", "http.status_code": 200, "http.response.body.size": 4409, "duration_ms": 2, "pod": "timepilot-release-green-55cb7454fd-b6l6p", "http.request.id": "6cb2f117-7a41-4925-81af-4a407a49c93c"}
+[03:23:11] Backend green: {"timestamp": "2026-12-03T00:23:11.284968992Z", "level": "info", "message": "request", "service.name": "timepilot", "service.version": "v2", "process.type": "server", "http.method": "GET", "url.path": "/api/v1/tasks", "http.status_code": 200, "http.response.body.size": 4409, "duration_ms": 0, "pod": "timepilot-release-green-55cb7454fd-b6l6p", "http.request.id": "8603adf9-ecaa-470b-a13f-83826c0c301a"}
+[03:23:11] Backend green: {"timestamp": "2026-12-03T00:23:11.289856411Z", "level": "info", "message": "request", "service.name": "timepilot", "service.version": "v2", "process.type": "server", "http.method": "GET", "url.path": "/api/v1/tasks", "http.status_code": 200, "http.response.body.size": 4409, "duration_ms": 0, "pod": "timepilot-release-green-55cb7454fd-b6l6p", "http.request.id": "92153214-938b-4769-970c-6b1205c6aadb"}
+[03:23:11] Backend green: {"timestamp": "2026-12-03T00:23:11.293903052Z", "level": "info", "message": "request", "service.name": "timepilot", "service.version": "v2", "process.type": "server", "http.method": "GET", "url.path": "/api/v1/tasks", "http.status_code": 200, "http.response.body.size": 4409, "duration_ms": 0, "pod": "timepilot-release-green-55cb7454fd-b6l6p", "http.request.id": "22faa12f-2489-4422-9c9e-14c15e4b067e"}
+[03:23:11] $ kubectl -n timepilot get pods -l app.kubernetes.io/part-of=delivery-lab -o wide
+[03:23:11] Saved 05-shadow-pods.log (7 lines)
+[03:23:11] NAME                                         READY   STATUS    RESTARTS   AGE    IP             NODE       NOMINATED NODE   READINESS GATES
+timepilot-release-blue-6cfff6d8b8-5v77j      1/1     Running   0          2m9s   10.244.0.98    minikube   <none>           <none>
+timepilot-release-blue-6cfff6d8b8-8f9bf      1/1     Running   0          114s   10.244.0.100   minikube   <none>           <none>
+timepilot-release-green-55cb7454fd-b2f69     1/1     Running   0          2m9s   10.244.0.97    minikube   <none>           <none>
+timepilot-release-green-55cb7454fd-b6l6p     1/1     Running   0          114s   10.244.0.99    minikube   <none>           <none>
+timepilot-release-rolling-5d98fd899d-7sscv   1/1     Running   0          56s    10.244.0.104   minikube   <none>           <none>
+timepilot-release-rolling-5d98fd899d-pngxj   1/1     Running   0          69s    10.244.0.103   minikube   <none>           <none>
+[03:23:11] $ kubectl -n timepilot get deployments,replicasets -l delivery.timepilot/track -o yaml
+[03:23:11] Saved 05-shadow-workloads.yaml (1200 lines)
+[03:23:11] $ kubectl -n timepilot get httproute timepilot-delivery -o yaml
+[03:23:11] Saved 05-shadow-route.yaml (67 lines)
+[03:23:11] PASS: shadow
+[03:23:13] === ALL REQUESTED STRATEGIES PASSED ===

@@ -1,0 +1,48 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"gateway.networking.k8s.io/v1","kind":"HTTPRoute","metadata":{"annotations":{},"name":"timepilot-delivery","namespace":"timepilot"},"spec":{"parentRefs":[{"name":"timepilot-gateway"}],"rules":[{"backendRefs":[{"name":"timepilot-active","port":8080}]}]}}
+  creationTimestamp: "2026-12-03T00:08:21Z"
+  generation: 9
+  name: timepilot-delivery
+  namespace: timepilot
+  resourceVersion: "62717"
+  uid: 9a0c9339-06f8-4ce9-a880-b5c176307511
+spec:
+  parentRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: timepilot-gateway
+  rules:
+  - backendRefs:
+    - group: ""
+      kind: Service
+      name: timepilot-active
+      port: 8080
+      weight: 1
+    matches:
+    - path:
+        type: PathPrefix
+        value: /
+status:
+  parents:
+  - conditions:
+    - lastTransitionTime: "2026-12-03T00:22:35Z"
+      message: Route is accepted
+      observedGeneration: 9
+      reason: Accepted
+      status: "True"
+      type: Accepted
+    - lastTransitionTime: "2026-12-03T00:22:35Z"
+      message: Resolved all the Object references for the Route
+      observedGeneration: 9
+      reason: ResolvedRefs
+      status: "True"
+      type: ResolvedRefs
+    controllerName: gateway.envoyproxy.io/gatewayclass-controller
+    parentRef:
+      group: gateway.networking.k8s.io
+      kind: Gateway
+      name: timepilot-gateway

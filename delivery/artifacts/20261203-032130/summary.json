@@ -1,0 +1,66 @@
+{
+  "rolling": {
+    "responses_during_update": {
+      "v1": 64,
+      "v2": 67
+    },
+    "http_errors": 0,
+    "passed": true
+  },
+  "blue-green": {
+    "before": {
+      "v1": 20
+    },
+    "after": {
+      "v2": 20
+    },
+    "rollback": {
+      "v1": 20
+    },
+    "passed": true
+  },
+  "canary": {
+    "90/10": {
+      "v1": 269,
+      "v2": 31
+    },
+    "50/50": {
+      "v1": 151,
+      "v2": 149
+    },
+    "0/100": {
+      "v2": 300
+    },
+    "passed": true
+  },
+  "ab": {
+    "default": {
+      "v1": 20
+    },
+    "beta": {
+      "v2": 20
+    },
+    "control": {
+      "v1": 20
+    },
+    "passed": true
+  },
+  "shadow": {
+    "client_version": "v1",
+    "matched_request_ids": [
+      "0b468274-4692-4a85-b6bc-982b1dae4a14",
+      "22faa12f-2489-4422-9c9e-14c15e4b067e",
+      "2f608ba7-a269-402b-ac0d-8d98a37adee1",
+      "6cb2f117-7a41-4925-81af-4a407a49c93c",
+      "779dbf98-1e02-4ff2-8b5e-9a4b41e6ede9",
+      "8603adf9-ecaa-470b-a13f-83826c0c301a",
+      "873f11ae-adbb-464b-9ac3-120c8ecf5c7c",
+      "92153214-938b-4769-970c-6b1205c6aadb",
+      "ce0eb2de-bedd-4ac6-be08-6f2e2970de8d",
+      "cf6fe8b8-dc90-4aeb-833e-fb53cba2ac39"
+    ],
+    "primary_records": 10,
+    "mirror_records": 10,
+    "passed": true
+  }
+}

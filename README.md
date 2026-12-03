@@ -189,3 +189,10 @@ make monitoring-check
 ## Grafana
 
 Дашборд приложения (HTTP RED, Go runtime, SLA пробера), импортированный PostgreSQL Exporter, экспорт JSON и скриншоты: [grafana/README.md](grafana/README.md). [Отчёт](grafana/Отчёт.md).
+
+## Стратегии развёртывания
+
+Envoy Gateway / Gateway API: Rolling, Blue/Green с откатом, Canary, A/B и Shadow.
+Две версии приложения, по две реплики, автоматические проверки с логами и запись
+терминального скринкаста: [delivery/README.md](delivery/README.md).
+[Отчёт](delivery/Отчёт.md) и [сценарий записи](delivery/СКРИНКАСТ.md).

@@ -1,0 +1,7 @@
+NAME                                         READY   STATUS    RESTARTS   AGE    IP             NODE       NOMINATED NODE   READINESS GATES
+timepilot-release-blue-6cfff6d8b8-5v77j      1/1     Running   0          2m9s   10.244.0.98    minikube   <none>           <none>
+timepilot-release-blue-6cfff6d8b8-8f9bf      1/1     Running   0          114s   10.244.0.100   minikube   <none>           <none>
+timepilot-release-green-55cb7454fd-b2f69     1/1     Running   0          2m9s   10.244.0.97    minikube   <none>           <none>
+timepilot-release-green-55cb7454fd-b6l6p     1/1     Running   0          114s   10.244.0.99    minikube   <none>           <none>
+timepilot-release-rolling-5d98fd899d-7sscv   1/1     Running   0          56s    10.244.0.104   minikube   <none>           <none>
+timepilot-release-rolling-5d98fd899d-pngxj   1/1     Running   0          69s    10.244.0.103   minikube   <none>           <none>

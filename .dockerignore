@@ -6,3 +6,5 @@ coverage.out
 *.zip
 *.mov
 *.mp4
+delivery/artifacts
+**/__pycache__

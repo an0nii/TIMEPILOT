@@ -9,6 +9,7 @@ import (
 	"io/fs"
 	"log/slog"
 	"net/http"
+	"os"
 	"strconv"
 	"strings"
 	"time"
@@ -20,16 +21,19 @@ import (
 const maxBodySize = 1 << 20
 
 type API struct {
-	store   task.Store
-	logger  *slog.Logger
-	version string
-	planner planner.Planner
-	metrics *Metrics
+	store    task.Store
+	logger   *slog.Logger
+	version  string
+	instance string
+	planner  planner.Planner
+	metrics  *Metrics
 }
 
 func New(store task.Store, aiPlanner planner.Planner, logger *slog.Logger, version string, metrics *Metrics) http.Handler {
 	api := &API{store: store, planner: aiPlanner, logger: logger, version: version, metrics: metrics}
+	api.instance, _ = os.Hostname()
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /api/v1/version", api.identity)
 	mux.HandleFunc("GET /healthz", api.health)
 	mux.HandleFunc("GET /readyz", api.ready)
 	mux.HandleFunc("GET /api/v1/tasks", api.list)
@@ -51,6 +55,11 @@ func New(store task.Store, aiPlanner planner.Planner, logger *slog.Logger, versi
 
 func (a *API) health(w http.ResponseWriter, _ *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]string{"status": "ok", "version": a.version})
+}
+
+func (a *API) identity(w http.ResponseWriter, _ *http.Request) {
+	w.Header().Set("Cache-Control", "no-store")
+	writeJSON(w, http.StatusOK, map[string]string{"version": a.version, "pod": a.instance})
 }
 
 func (a *API) ready(w http.ResponseWriter, r *http.Request) {
@@ -221,6 +230,8 @@ func (a *API) accessLog(next http.Handler) http.Handler {
 			"http.status_code", wrapped.status,
 			"http.response.body.size", wrapped.bodyBytes,
 			"duration_ms", time.Since(started).Milliseconds(),
+			"pod", a.instance,
+			"http.request.id", r.Header.Get("X-Request-ID"),
 		)
 	})
 }
